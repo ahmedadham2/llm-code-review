@@ -1,0 +1,12 @@
+[project]
+name = "diffreview"
+version = "0.1.0"
+description = "Review a git diff for bugs with a local LLM (Ollama) or an OpenAI-compatible API, plus built-in rule checks."
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+diffreview = "diffreview.cli:main"
+
+[tool.setuptools]
+packages = ["diffreview"]

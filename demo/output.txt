@@ -1,0 +1,10 @@
+$ python -m diffreview --base main --provider rules
+orders.py:14: HIGH [mutable-default] Mutable default argument. The same object is shared between calls, so state leaks across calls.
+    fix: Use None as the default and create the list or dict inside the function.
+orders.py:20: HIGH [sql-string-build] SQL query built from a string. If any part comes from user input this is SQL injection.
+    fix: Use parameterised queries, for example cursor.execute(sql, (value,)).
+orders.py:27: LOW [none-equality] Comparing to None with == or !=.
+    fix: Use 'is None' or 'is not None'.
+orders.py:30: MEDIUM [bare-except] Bare except swallows every error, including KeyboardInterrupt and real bugs.
+    fix: Catch the specific exception you expect and log or re-raise the rest.
+4 finding(s)

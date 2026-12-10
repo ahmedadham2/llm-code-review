@@ -1,0 +1,28 @@
+name: diffreview
+description: Review the pull request diff for bugs. Fails the check on high severity findings.
+inputs:
+  provider:
+    description: rules (no model), openai (any OpenAI-compatible API) or ollama
+    default: rules
+  model:
+    description: model name for the chosen provider
+    default: ""
+  fail-on:
+    description: high, medium, low or never
+    default: high
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.11"
+    - shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        git fetch --no-tags origin "${{ github.base_ref }}" --depth=200 || true
+        ARGS="--base origin/${{ github.base_ref }} --provider ${{ inputs.provider }} --fail-on ${{ inputs.fail-on }} --format markdown"
+        if [ -n "${{ inputs.model }}" ]; then ARGS="$ARGS --model ${{ inputs.model }}"; fi
+        python -m diffreview $ARGS | tee review.md
+        cat review.md >> "$GITHUB_STEP_SUMMARY"
+        exit ${PIPESTATUS[0]}
